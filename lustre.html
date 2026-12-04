@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUSTRE — Detailing Atelier Concept</title>
+  <meta name="description" content="LUSTRE Detailing Atelier — Bespoke paint correction, 9H ceramic coating, self-healing protection film, and architectural colour wraps." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            studio: {
+              bg: '#0b0b0c',
+              horizon: '#17171a',
+              ivory: '#f3efe6',
+              muted: '#9a968e',
+              dim: '#5e5b55',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #0b0b0c;
+      --bg-horizon: #17171a;
+      --text-ivory: #f3efe6;
+      --text-muted: #9a968e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--bg-void);
+      color: var(--text-ivory);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      scroll-behavior: auto;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-void);
+      color: var(--text-ivory);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fixed 3D Viewport Layer */
+    #webgl-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(ellipse 85% 58% at 50% 42%, #1d1d21 0%, #101012 58%, #080809 100%);
+      transform: translateZ(0);
+    }
+
+    #webgl-stage canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    /* Subtle photographic film grain & vignette */
+    .studio-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 48%, transparent 45%, rgba(6, 6, 7, 0.68) 100%),
+        linear-gradient(180deg, rgba(8, 8, 9, 0.45) 0%, transparent 18%, transparent 82%, rgba(7, 7, 8, 0.72) 100%);
+    }
+
+    /* Enormous Background Architectural Wordmarks */
+    .wordmark-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #hero-wordmark {
+      font-weight: 800;
+      font-size: clamp(4.8rem, 21.5vw, 24rem);
+      letter-spacing: -0.04em;
+      line-height: 0.85;
+      color: #f3efe6;
+      opacity: 0.94;
+      transform: translate3d(0, -13vh, 0) scale(1);
+      transform-origin: center center;
+      will-change: transform, opacity;
+      user-select: none;
+      text-transform: uppercase;
+    }
+
+    #marquee-wordmark {
+      position: fixed;
+      top: 34%;
+      left: 50%;
+      transform: translate3d(-50%, -50%, 0);
+      font-weight: 800;
+      font-size: clamp(3.5rem, 13.5vw, 14rem);
+      letter-spacing: -0.03em;
+      line-height: 0.9;
+      white-space: nowrap;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(243, 239, 230, 0.14);
+      opacity: 0;
+      z-index: 3;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    /* Optimized Glass Surfaces */
+    .glass-pill {
+      background: rgba(16, 16, 18, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(243, 239, 230, 0.12);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-card {
+      background: linear-gradient(165deg, rgba(24, 24, 27, 0.86) 0%, rgba(12, 12, 14, 0.92) 100%);
+      border: 1px solid rgba(243, 239, 230, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+
+    .glass-card:hover,
+    .glass-card:focus-within {
+      transform: translateY(-4px);
+      border-color: rgba(243, 239, 230, 0.28);
+    }
+
+    /* Typography Helpers */
+    .display-heading {
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: var(--text-ivory);
+    }
+
+    .tech-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Colour Swatches */
+    .swatch-btn {
+      background: rgba(18, 18, 21, 0.85);
+      border: 1px solid rgba(243, 239, 230, 0.14);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .swatch-btn:hover {
+      border-color: rgba(243, 239, 230, 0.38);
+      background: rgba(30, 30, 35, 0.92);
+    }
+
+    .swatch-btn[aria-pressed="true"] {
+      border-color: #f3efe6;
+      background: rgba(243, 239, 230, 0.16);
+      box-shadow: 0 0 0 1px rgba(243, 239, 230, 0.35), 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Custom Range Slider for Rotation Speed */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 72px;
+      height: 4px;
+      background: rgba(243, 239, 230, 0.2);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #f3efe6;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+    }
+
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: none;
+      border-radius: 50%;
+      background: #f3efe6;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Scroll Track & Section Transitions */
+    .scroll-section {
+      position: relative;
+      z-index: 10;
+      min-height: 118vh;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .scroll-section .interactive-zone {
+      pointer-events: auto;
+    }
+
+    .section-reveal {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .section-reveal.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(0.4); opacity: 0.35; }
+      50% { transform: scaleY(1); opacity: 0.95; }
+    }
+    .scroll-cue-bar {
+      animation: scrollLine 2.4s ease-in-out infinite;
+      transform-origin: top;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .section-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .scroll-cue-bar {
+        animation: none !important;
+      }
+      html {
+        scroll-behavior: auto !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0b0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b2b30;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #484642;
+    }
+  </style>
+</head>
+<body class="bg-[#0b0b0c] text-[#f3efe6] selection:bg-[#f3efe6] selection:text-[#0b0b0c]">
+
+  <!-- Skip to Main Content -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#f3efe6] focus:text-[#0b0b0c] focus:font-semibold">
+    Skip to content
+  </a>
+
+  <!-- Fixed 3D WebGL Studio Stage -->
+  <div id="webgl-stage" aria-hidden="true"></div>
+  <div class="studio-vignette" aria-hidden="true"></div>
+
+  <!-- Static Fallback if WebGL is Unavailable -->
+  <div id="webgl-fallback" class="hidden fixed inset-0 z-[2] flex flex-col items-center justify-center bg-gradient-to-b from-[#161619] via-[#0e0e10] to-[#09090a] px-6 text-center pointer-events-none">
+    <div class="max-w-md rounded-2xl border border-white/10 bg-black/50 p-6">
+      <p class="tech-label mb-2">STUDIO PREVIEW MODE</p>
+      <p class="text-sm text-[#9a968e]">Interactive 3D hardware acceleration is unavailable in this browser context. All atelier specifications, finishes, and inspection packages remain accessible below.</p>
+    </div>
+  </div>
+
+  <!-- Enormous Architectural Background Wordmarks -->
+  <div class="wordmark-layer" aria-hidden="true">
+    <div id="hero-wordmark">LUSTRE</div>
+  </div>
+  <div id="marquee-wordmark" aria-hidden="true">CORRECT · PROTECT · INSPECT</div>
+
+  <!-- Floating Rounded Navigation Pill -->
+  <header class="fixed top-4 sm:top-6 left-0 right-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none">
+    <nav aria-label="Primary Navigation" class="glass-pill pointer-events-auto flex items-center gap-1 sm:gap-2 rounded-full px-2 sm:px-3 py-1.5 sm:py-2 max-w-full">
+      <a href="#hero" class="px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-extrabold tracking-tight text-[#f3efe6] rounded-full hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3efe6]">
+        LUSTRE
+      </a>
+      <a href="#paint-correction" class="px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-[13px] font-medium text-[#9a968e] hover:text-[#f3efe6] rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3efe6]">
+        Services
+      </a>
+      <a href="#colour-change" class="px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-[13px] font-medium text-[#9a968e] hover:text-[#f3efe6] rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3efe6]">
+        Colour
+      </a>
+      <a href="#inspection-pricing" class="px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-[13px] font-medium text-[#9a968e] hover:text-[#f3efe6] rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3efe6]">
+        Pricing
+      </a>
+      <button
+        type="button"
+        data-open-modal="General Inspection"
+        class="ml-1 rounded-full bg-[#f3efe6] px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-[13px] font-semibold text-[#0b0b0c] hover:bg-white transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0c]"
+      >
+        Book an Inspection
+      </button>
+    </nav>
+  </header>
+
+  <!-- Corner HUD Telemetry & Fixed Action Controls -->
+  <div class="fixed inset-0 z-40 pointer-events-none">
+    <div id="hud-top-left" class="hidden md:block fixed top-20 left-8 lg:left-12 transition-opacity duration-300">
+      <p class="tech-label text-[#f3efe6]/80">DETAILING ATELIER</p>
+      <p class="tech-label text-[#9a968e] mt-0.5">LOS ANGELES</p>
+    </div>
+
+    <div id="hud-top-right" class="hidden md:block fixed top-20 right-8 lg:right-12 text-right transition-opacity duration-300">
+      <p class="tech-label text-[#f3efe6]/80">CORRECTION · CERAMIC</p>
+      <p class="tech-label text-[#9a968e] mt-0.5">FILM · COLOUR</p>
+    </div>
+
+    <div id="hud-bottom-left" class="fixed bottom-4 sm:bottom-7 left-4 sm:left-8 lg:left-12 transition-opacity duration-300 opacity-0">
+      <div class="flex flex-col gap-0.5 rounded-xl bg-black/65 sm:bg-transparent px-2.5 py-1.5 sm:p-0 border border-white/10 sm:border-none">
+        <p class="tech-label text-[10px] sm:text-[11px]">
+          <span class="text-[#9a968e]">PAINT</span>
+          <span id="hud-paint-value" class="ml-2 text-[#f3efe6] font-medium">OBSIDIAN · GLOSS</span>
+        </p>
+        <p class="tech-label text-[10px] sm:text-[11px]">
+          <span class="text-[#9a968e]">CAMERA</span>
+          <span id="hud-camera-value" class="ml-2 text-[#f3efe6] font-medium tabular-nums">318° / 12°</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="fixed bottom-4 sm:bottom-7 right-4 sm:right-8 lg:right-12 pointer-events-auto flex flex-wrap items-center justify-end gap-2">
+      <!-- Rotation Toggle + Fine-Tune Speed Control -->
+      <div class="flex items-center gap-2 rounded-full border border-white/15 bg-[#121215]/90 px-3 py-1.5 text-xs text-[#f3efe6] shadow-lg">
+        <button
+          id="toggle-rotate-btn"
+          type="button"
+          aria-pressed="true"
+          class="font-medium text-[#f3efe6] hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3efe6] rounded-full px-1"
+        >
+          Rotate: On
+        </button>
+        <span class="h-3.5 w-[1px] bg-white/15" aria-hidden="true"></span>
+        <label for="rotate-speed-slider" class="sr-only">Car rotation speed</label>
+        <input
+          id="rotate-speed-slider"
+          type="range"
+          min="0.1"
+          max="2.0"
+          step="0.05"
+          value="0.5"
+          class="studio-slider"
+          title="Adjust car spin speed"
+        />
+        <span id="rotate-speed-readout" class="font-mono text-[10px] text-[#9a968e] tabular-nums w-9 text-right">0.5x</span>
+      </div>
+
+      <button
+        id="floating-cta-btn"
+        type="button"
+        data-open-modal="General Inspection"
+        class="group flex items-center gap-2 rounded-full bg-[#f3efe6] px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-[#0b0b0c] shadow-[0_14px_34px_rgba(0,0,0,0.65)] hover:bg-white transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0c]"
+      >
+        <span id="floating-cta-label">Book an Inspection</span>
+        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Scroll-Led Narrative Container -->
+  <main id="main-content" class="relative z-10">
+
+    <!-- SECTION 0: HERO -->
+    <section id="hero" data-stage="0" class="scroll-section min-h-[115vh] flex flex-col justify-between pt-28 pb-16 sm:pb-12 px-5 sm:px-8 lg:px-12">
+      <div class="flex md:hidden justify-between items-start w-full pt-2">
+        <div>
+          <p class="tech-label text-[10px] text-[#f3efe6]/80">DETAILING ATELIER</p>
+          <p class="tech-label text-[10px] text-[#9a968e]">LOS ANGELES</p>
+        </div>
+        <div class="text-right">
+          <p class="tech-label text-[10px] text-[#f3efe6]/80">CORRECTION · CERAMIC</p>
+          <p class="tech-label text-[10px] text-[#9a968e]">FILM · COLOUR</p>
+        </div>
+      </div>
+
+      <div class="flex-1"></div>
+
+      <div class="w-full max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 items-end gap-6 pb-10 sm:pb-2">
+        <div class="interactive-zone section-reveal is-active" data-reveal="0">
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.05] text-[#f3efe6]">
+            Mirror finish,<br />made by hand.
+          </h1>
+        </div>
+
+        <div class="hidden md:flex flex-col items-center justify-end pb-1">
+          <span class="tech-label text-[10px] tracking-[0.22em] text-[#9a968e] mb-2">SCROLL TO INSPECT</span>
+          <div class="w-[1px] h-6 bg-[#f3efe6]/40 scroll-cue-bar"></div>
+        </div>
+
+        <div class="hidden md:block"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 01 / 04 · PAINT CORRECTION -->
+    <section id="paint-correction" data-stage="1" class="scroll-section min-h-[135vh] px-5 sm:px-8 lg:px-12 py-24">
+      <div class="w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-5 interactive-zone section-reveal rounded-3xl bg-[#0b0b0c]/80 lg:bg-transparent p-6 sm:p-8 lg:p-0 border border-white/10 lg:border-none" data-reveal="1">
+          <p class="tech-label mb-3 text-[#9a968e]">01 / 04 · PAINT CORRECTION</p>
+          <h2 class="display-heading text-4xl sm:text-5xl xl:text-[3.65rem] mb-5">
+            SWIRLS OUT.<br />MIRROR IN.
+          </h2>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-[#9a968e] max-w-md mb-8">
+            Four years of car washes leave haze, swirls and holograms. We cut and polish every panel under inspection light until the paint reflects like glass again.
+          </p>
+
+          <div class="grid grid-cols-3 gap-4 sm:gap-6 border-t border-white/10 pt-5 mb-6 max-w-md">
+            <div>
+              <div class="text-lg sm:text-xl font-bold text-[#f3efe6] tracking-tight">90%+</div>
+              <div class="text-[11px] text-[#9a968e] mt-0.5">defects removed</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-bold text-[#f3efe6] tracking-tight">2-stage</div>
+              <div class="text-[11px] text-[#9a968e] mt-0.5">cut and finish</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-bold text-[#f3efe6] tracking-tight">1–2 days</div>
+              <div class="text-[11px] text-[#9a968e] mt-0.5">in the studio</div>
+            </div>
+          </div>
+
+          <div class="flex items-baseline gap-2.5">
+            <span class="tech-label text-[10px]">FROM</span>
+            <span class="text-2xl sm:text-[1.75rem] font-extrabold tracking-tight text-[#f3efe6]">$900</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 02 / 04 · CERAMIC COATING -->
+    <section id="ceramic-coating" data-stage="2" class="scroll-section min-h-[135vh] px-5 sm:px-8 lg:px-12 py-24">
+      <div class="w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="hidden lg:block lg:col-span-7"></div>
+        <div class="lg:col-span-5 interactive-zone section-reveal rounded-3xl bg-[#0b0b0c]/80 lg:bg-transparent p-6 sm:p-8 lg:p-0 border border-white/10 lg:border-none" data-reveal="2">
+          <p class="tech-label mb-3 text-[#9a968e]">02 / 04 · CERAMIC COATING</p>
+          <h2 class="display-heading text-4xl sm:text-5xl xl:text-[3.65rem] mb-5">
+            GLOSS YOU<br />COULD FALL<br />INTO.
+          </h2>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-[#9a968e] max-w-md mb-8">
+            A 9H nano-ceramic layer bonds to the clear coat. Deeper colour, water that beads and rolls off, and a car that washes clean in minutes.
+          </p>
+
+          <div class="grid grid-cols-3 gap-4 sm:gap-6 border-t border-white/10 pt-5 mb-6 max-w-md">
+            <div>
+              <div class="text-lg sm:text-xl font-bold text-[#f3efe6] tracking-tight">9H</div>
+              <div class="text-[11px] text-[#9a968e] mt-0.5">surface hardness</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-bold text-[#f3efe6] tracking-tight">5 years</div>
+              <div class="text-[11px] text-[#9a968e] mt-0.5">of protection</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-bold text-[#f3efe6] tracking-tight">−70%</div>
+              <div class="text-[11px] text-[#9a968e] mt-0.5">wash time</div>
+            </div>
+          </div>
+
+          <div class="flex items-baseline gap-2.5">
+            <span class="tech-label text-[10px]">FROM</span>
+            <span class="text-2xl sm:text-[1.75rem] font-extrabold tracking-tight text-[#f3efe6]">$1,500</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 03 / 04 · PROTECTION FILM -->
+    <section id="protection-film" data-stage="3" class="scroll-section min-h-[135vh] px-5 sm:px-8 lg:px-12 py-24">
+      <div class="w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-5 interactive-zone section-reveal rounded-3xl bg-[#0b0b0c]/80 lg:bg-transparent p-6 sm:p-8 lg:p-0 border border-white/10 lg:border-none" data-reveal="3">
+          <p class="tech-label mb-3 text-[#9a968e]">03 / 04 · PROTECTION FILM</p>
+          <h2 class="display-heading text-4xl sm:text-5xl xl:text-[3.65rem] mb-5">
+            STONE CHIPS<br />HIT THE FILM.
+          </h2>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-[#9a968e] max-w-md mb-8">
+            Self-healing TPU film takes the gravel, not your paint. Gloss if you love the shine, Stealth if you want the whole car in satin.
+          </p>
+
+          <div class="grid grid-cols-3 gap-4 sm:gap-6 border-t border-white/10 pt-5 mb-6 max-w-md">
+            <div>
+              <div class="text-lg sm:text-xl font-bold text-[#f3efe6] tracking-tight">8.5 mil</div>
+              <div class="text-[11px] text-[#9a968e] mt-0.5">TPU thickness</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-bold text-[#f3efe6] tracking-tight">Self-heals</div>
+              <div class="text-[11px] text-[#9a968e] mt-0.5">with sun heat</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-bold text-[#f3efe6] tracking-tight">10 years</div>
+              <div class="text-[11px] text-[#9a968e] mt-0.5">warranty</div>
+            </div>
+          </div>
+
+          <div class="flex items-baseline gap-2.5">
+            <span class="tech-label text-[10px]">FROM</span>
+            <span class="text-2xl sm:text-[1.75rem] font-extrabold tracking-tight text-[#f3efe6]">$2,200</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 04 / 04 · COLOUR CHANGE -->
+    <section id="colour-change" data-stage="4" class="scroll-section min-h-[135vh] px-5 sm:px-8 lg:px-12 py-24">
+      <div class="w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="hidden lg:block lg:col-span-7"></div>
+        <div class="lg:col-span-5 interactive-zone section-reveal rounded-3xl bg-[#0b0b0c]/80 lg:bg-transparent p-6 sm:p-8 lg:p-0 border border-white/10 lg:border-none" data-reveal="4">
+          <p class="tech-label mb-3 text-[#9a968e]">04 / 04 · COLOUR CHANGE</p>
+          <h2 class="display-heading text-4xl sm:text-5xl xl:text-[3.65rem] mb-5">
+            ANY COLOUR.<br />PAINT<br />UNTOUCHED.
+          </h2>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-[#9a968e] max-w-md mb-6">
+            Wrap the car in a new finish without touching the factory paint. Tap a colour.
+          </p>
+
+          <!-- Interactive Colour Swatches -->
+          <div id="colour-swatch-group" role="group" aria-label="Select vehicle wrap colour" class="flex flex-wrap gap-2.5 max-w-md mb-7"></div>
+
+          <div class="flex items-baseline gap-2.5">
+            <span class="tech-label text-[10px]">FROM</span>
+            <span class="text-2xl sm:text-[1.75rem] font-extrabold tracking-tight text-[#f3efe6]">$4,800</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INSPECTION, SERVICE PACKAGES & FOOTER -->
+    <section id="inspection-pricing" data-stage="5" class="scroll-section min-h-[125vh] flex flex-col justify-between px-5 sm:px-8 lg:px-12 pt-28 pb-20 sm:pb-12">
+      <div class="w-full max-w-[1440px] mx-auto my-auto">
+        <div class="max-w-xl interactive-zone section-reveal mb-10 sm:mb-14" data-reveal="5">
+          <h2 class="display-heading text-4xl sm:text-6xl xl:text-[4.25rem] mb-5">
+            BOOK AN<br />INSPECTION.
+          </h2>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-[#9a968e] max-w-md">
+            Bring the car in for 30 minutes. We measure the paint, show you every defect under our lights and give you a fixed price.
+          </p>
+        </div>
+
+        <div id="packages-grid" class="interactive-zone section-reveal grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-14" data-reveal="5"></div>
+      </div>
+
+      <footer class="w-full max-w-[1440px] mx-auto interactive-zone border-t border-white/10 pt-5 pb-12 sm:pb-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] text-[#9a968e]">
+        <div id="footer-studio-line" class="font-medium text-[#f3efe6]/80">
+          LUSTRE Detailing Atelier · by appointment · Los Angeles
+        </div>
+        <div id="footer-attribution-line" class="text-[#9a968e]/80 leading-relaxed">
+          3D car: "Ferrari 458 Italia" by vicent091036, CC BY 4.0. From the three.js examples: materials changed, badges removed.
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Accessible Inspection Booking Modal -->
+  <div
+    id="inspection-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-black/80"
+  >
+    <div class="relative w-full max-w-lg rounded-3xl border border-white/15 bg-[#121215] p-6 sm:p-8 shadow-2xl text-[#f3efe6]">
+      <div class="flex items-start justify-between gap-4 mb-6">
+        <div>
+          <p class="tech-label text-[#9a968e] mb-1">30-MINUTE STUDIO ASSESSMENT</p>
+          <h3 id="modal-title" class="text-2xl font-extrabold tracking-tight uppercase">Request Studio Inspection</h3>
+        </div>
+        <button
+          type="button"
+          id="close-modal-btn"
+          aria-label="Close inspection request dialog"
+          class="rounded-full p-2 text-[#9a968e] hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3efe6]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="inspection-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-package" class="block tech-label text-[10px] mb-1.5">SERVICE / PACKAGE</label>
+            <select
+              id="input-package"
+              name="package"
+              class="w-full rounded-xl border border-white/15 bg-[#19191d] px-3.5 py-2.5 text-sm text-[#f3efe6] focus:border-[#f3efe6] focus:outline-none"
+            >
+              <option value="General Inspection">30-Min Paint Inspection</option>
+              <option value="GLOSS ($900 · 2 days)">GLOSS — $900 (2 days)</option>
+              <option value="SHIELD ($2,400 · 4 days)">SHIELD — $2,400 (4 days)</option>
+              <option value="SIGNATURE ($7,800 · 6 days)">SIGNATURE — $7,800 (6 days)</option>
+              <option value="Colour Change Wrap (From $4,800)">Colour Change Wrap — From $4,800</option>
+            </select>
+          </div>
+          <div>
+            <label for="input-finish" class="block tech-label text-[10px] mb-1.5">SELECTED FINISH</label>
+            <input
+              id="input-finish"
+              name="finish"
+              type="text"
+              readonly
+              value="OBSIDIAN · GLOSS"
+              class="w-full rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs font-mono text-[#9a968e] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-name" class="block tech-label text-[10px] mb-1.5">YOUR NAME *</label>
+            <input
+              id="input-name"
+              name="name"
+              type="text"
+              required
+              placeholder="Alex Mercer"
+              class="w-full rounded-xl border border-white/15 bg-[#19191d] px-3.5 py-2.5 text-sm text-[#f3efe6] placeholder-[#5e5b55] focus:border-[#f3efe6] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="input-vehicle" class="block tech-label text-[10px] mb-1.5">VEHICLE MAKE &amp; MODEL *</label>
+            <input
+              id="input-vehicle"
+              name="vehicle"
+              type="text"
+              required
+              placeholder="e.g. 458 Spider / 911 GT3"
+              class="w-full rounded-xl border border-white/15 bg-[#19191d] px-3.5 py-2.5 text-sm text-[#f3efe6] placeholder-[#5e5b55] focus:border-[#f3efe6] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-email" class="block tech-label text-[10px] mb-1.5">EMAIL OR PHONE *</label>
+            <input
+              id="input-email"
+              name="contact"
+              type="text"
+              required
+              placeholder="alex@domain.com"
+              class="w-full rounded-xl border border-white/15 bg-[#19191d] px-3.5 py-2.5 text-sm text-[#f3efe6] placeholder-[#5e5b55] focus:border-[#f3efe6] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="input-date" class="block tech-label text-[10px] mb-1.5">PREFERRED DAY</label>
+            <input
+              id="input-date"
+              name="date"
+              type="date"
+              class="w-full rounded-xl border border-white/15 bg-[#19191d] px-3.5 py-2.5 text-sm text-[#f3efe6] focus:border-[#f3efe6] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-[11px] text-[#9a968e]">
+          Concept preview notice: This atelier interface demonstrates interactive booking state and does not transmit external reservations.
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            id="cancel-modal-btn"
+            class="rounded-full px-4 py-2.5 text-xs font-semibold text-[#9a968e] hover:text-white transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="rounded-full bg-[#f3efe6] px-6 py-2.5 text-xs sm:text-sm font-semibold text-[#0b0b0c] hover:bg-white transition-all active:scale-95"
+          >
+            Confirm Request →
+          </button>
+        </div>
+      </form>
+
+      <div id="inspection-confirmation" class="hidden py-4 text-center space-y-4">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#f3efe6]/10 border border-[#f3efe6]/30 text-[#f3efe6]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div>
+          <p class="tech-label text-[#9a968e] mb-1">CONCEPT REQUEST LOGGED</p>
+          <h4 class="text-xl font-bold text-[#f3efe6]">Inspection Summary Prepared</h4>
+        </div>
+        <p id="confirmation-details" class="text-sm text-[#9a968e] leading-relaxed max-w-sm mx-auto"></p>
+        <div class="pt-2 flex justify-center gap-3">
+          <button
+            type="button"
+            id="reset-modal-btn"
+            class="rounded-full border border-white/15 px-4 py-2 text-xs font-medium text-[#f3efe6] hover:bg-white/10"
+          >
+            Edit Details
+          </button>
+          <button
+            type="button"
+            id="done-modal-btn"
+            class="rounded-full bg-[#f3efe6] px-5 py-2 text-xs font-semibold text-[#0b0b0c] hover:bg-white"
+          >
+            Return to Studio
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js & Loaders -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+    const SITE_CONFIG = {
+      brand: {
+        footerLocation: 'LUSTRE Detailing Atelier · by appointment · Los Angeles',
+        attribution: '3D car: "Ferrari 458 Italia" by vicent091036, CC BY 4.0. From the three.js examples: materials changed, badges removed.'
+      },
+      assets: {
+        primaryGlbUrl: 'https://threejs.org/examples/models/gltf/ferrari.glb',
+        dracoDecoderPath: 'https://www.gstatic.com/draco/versioned/decoders/1.5.6/'
+      },
+      wrapColours: [
+        {
+          id: 'liquid-chrome',
+          label: 'Liquid chrome',
+          hudLabel: 'LIQUID CHROME',
+          swatchHex: '#d8dce2',
+          colorHex: 0xd8dce2,
+          metalness: 0.92,
+          roughness: 0.08,
+          clearcoat: 1.0
+        },
+        {
+          id: 'racing-green',
+          label: 'Racing green',
+          hudLabel: 'RACING GREEN',
+          swatchHex: '#154734',
+          colorHex: 0x124732,
+          metalness: 0.45,
+          roughness: 0.14,
+          clearcoat: 1.0
+        },
+        {
+          id: 'papaya',
+          label: 'Papaya',
+          hudLabel: 'PAPAYA GLOSS',
+          swatchHex: '#e8621c',
+          colorHex: 0xeb5e15,
+          metalness: 0.25,
+          roughness: 0.14,
+          clearcoat: 1.0
+        },
+        {
+          id: 'nardo-grey',
+          label: 'Nardo grey',
+          hudLabel: 'NARDO GREY',
+          swatchHex: '#73787e',
+          colorHex: 0x73787f,
+          metalness: 0.18,
+          roughness: 0.16,
+          clearcoat: 1.0
+        },
+        {
+          id: 'pearl-white',
+          label: 'Pearl white',
+          hudLabel: 'PEARL WHITE',
+          swatchHex: '#efede7',
+          colorHex: 0xf0ede6,
+          metalness: 0.20,
+          roughness: 0.15,
+          clearcoat: 1.0
+        }
+      ],
+      packages: [
+        {
+          id: 'gloss',
+          name: 'GLOSS',
+          description: 'Two-stage correction and a one-year sealant.',
+          price: '$900',
+          duration: '2 days',
+          modalValue: 'GLOSS ($900 · 2 days)'
+        },
+        {
+          id: 'shield',
+          name: 'SHIELD',
+          description: 'Correction, 5-year ceramic, wheels and glass coated.',
+          price: '$2,400',
+          duration: '4 days',
+          modalValue: 'SHIELD ($2,400 · 4 days)'
+        },
+        {
+          id: 'signature',
+          name: 'SIGNATURE',
+          description: 'Full-body film, ceramic on top, interior detail.',
+          price: '$7,800',
+          duration: '6 days',
+          modalValue: 'SIGNATURE ($7,800 · 6 days)'
+        }
+      ]
+    };
+
+    let activeWrap = SITE_CONFIG.wrapColours[0];
+    let previousWrap = SITE_CONFIG.wrapColours[0];
+    let autoRotateCar = true;
+    const baseSpinSpeed = 0.42; // 1.0x reference speed in rad/s
+    let speedMultiplier = 0.5; // Half speed by default (0.21 rad/s)
+
+    const DOM = {};
+
+    function cacheDOMReferences() {
+      DOM.heroWordmark = document.getElementById('hero-wordmark');
+      DOM.marqueeWordmark = document.getElementById('marquee-wordmark');
+      DOM.hudBottomLeft = document.getElementById('hud-bottom-left');
+      DOM.hudTopLeft = document.getElementById('hud-top-left');
+      DOM.hudTopRight = document.getElementById('hud-top-right');
+      DOM.floatingCtaLabel = document.getElementById('floating-cta-label');
+      DOM.hudPaintValue = document.getElementById('hud-paint-value');
+      DOM.hudCameraValue = document.getElementById('hud-camera-value');
+      DOM.toggleRotateBtn = document.getElementById('toggle-rotate-btn');
+      DOM.rotateSpeedSlider = document.getElementById('rotate-speed-slider');
+      DOM.rotateSpeedReadout = document.getElementById('rotate-speed-readout');
+      DOM.reveals = Array.from(document.querySelectorAll('.section-reveal')).map((el) => ({
+        el,
+        stage: Number(el.dataset.reveal)
+      }));
+    }
+
+    function updateSpeedReadout() {
+      if (DOM.rotateSpeedReadout) {
+        DOM.rotateSpeedReadout.textContent = `${speedMultiplier.toFixed(1)}x`;
+      }
+    }
+
+    function hydrateInteractiveUI() {
+      document.getElementById('footer-studio-line').textContent = SITE_CONFIG.brand.footerLocation;
+      document.getElementById('footer-attribution-line').textContent = SITE_CONFIG.brand.attribution;
+
+      if (DOM.toggleRotateBtn) {
+        DOM.toggleRotateBtn.addEventListener('click', () => {
+          autoRotateCar = !autoRotateCar;
+          DOM.toggleRotateBtn.setAttribute('aria-pressed', String(autoRotateCar));
+          DOM.toggleRotateBtn.textContent = autoRotateCar ? 'Rotate: On' : 'Rotate: Off';
+        });
+      }
+
+      if (DOM.rotateSpeedSlider) {
+        DOM.rotateSpeedSlider.value = String(speedMultiplier);
+        updateSpeedReadout();
+        DOM.rotateSpeedSlider.addEventListener('input', (e) => {
+          speedMultiplier = parseFloat(e.target.value) || 0;
+          updateSpeedReadout();
+          if (!autoRotateCar && speedMultiplier > 0) {
+            autoRotateCar = true;
+            if (DOM.toggleRotateBtn) {
+              DOM.toggleRotateBtn.setAttribute('aria-pressed', 'true');
+              DOM.toggleRotateBtn.textContent = 'Rotate: On';
+            }
+          }
+        });
+      }
+
+      const swatchContainer = document.getElementById('colour-swatch-group');
+      swatchContainer.innerHTML = '';
+      SITE_CONFIG.wrapColours.forEach((swatch) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'swatch-btn flex items-center gap-2.5 rounded-full px-3.5 py-2 text-xs font-medium text-[#f3efe6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3efe6]';
+        btn.setAttribute('aria-pressed', swatch.id === activeWrap.id ? 'true' : 'false');
+        btn.dataset.colourId = swatch.id;
+
+        const dot = document.createElement('span');
+        dot.className = 'h-3 w-3 rounded-full border border-white/30 shrink-0';
+        dot.style.background = swatch.id === 'liquid-chrome'
+          ? 'linear-gradient(135deg, #ffffff 0%, #9ca3af 50%, #f3f4f6 100%)'
+          : swatch.swatchHex;
+
+        const label = document.createElement('span');
+        label.textContent = swatch.label;
+
+        btn.appendChild(dot);
+        btn.appendChild(label);
+
+        btn.addEventListener('click', () => {
+          if (activeWrap.id === swatch.id) return;
+          previousWrap = activeWrap;
+          activeWrap = swatch;
+          swatchContainer.querySelectorAll('.swatch-btn').forEach((el) => {
+            el.setAttribute('aria-pressed', el.dataset.colourId === swatch.id ? 'true' : 'false');
+          });
+          triggerWrapWipeAnimation();
+          updateScrollScene(true);
+        });
+
+        swatchContainer.appendChild(btn);
+      });
+
+      const packagesGrid = document.getElementById('packages-grid');
+      packagesGrid.innerHTML = '';
+      SITE_CONFIG.packages.forEach((pkg) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'glass-card text-left rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[175px] sm:min-h-[195px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f3efe6]';
+        card.setAttribute('aria-label', `Select ${pkg.name} package: ${pkg.price}, ${pkg.duration}`);
+        card.innerHTML = `
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold tracking-tight uppercase text-[#f3efe6] mb-2">${pkg.name}</h3>
+            <p class="text-xs sm:text-[13px] leading-relaxed text-[#9a968e]">${pkg.description}</p>
+          </div>
+          <div class="flex items-baseline gap-2.5 pt-6">
+            <span class="text-2xl sm:text-[1.85rem] font-extrabold tracking-tight text-[#f3efe6]">${pkg.price}</span>
+            <span class="text-xs text-[#9a968e]">${pkg.duration}</span>
+          </div>
+        `;
+        card.addEventListener('click', () => openInspectionModal(pkg.modalValue));
+        packagesGrid.appendChild(card);
+      });
+    }
+
+    // Modal Controller
+    const modal = document.getElementById('inspection-modal');
+    const modalForm = document.getElementById('inspection-form');
+    const modalConfirm = document.getElementById('inspection-confirmation');
+    const packageSelect = document.getElementById('input-package');
+    const finishInput = document.getElementById('input-finish');
+    let lastFocusedElement = null;
+
+    function openInspectionModal(presetPackage = 'General Inspection') {
+      lastFocusedElement = document.activeElement;
+      if (presetPackage) {
+        const matchingOption = Array.from(packageSelect.options).find((o) => o.value === presetPackage);
+        if (matchingOption) packageSelect.value = presetPackage;
+      }
+      finishInput.value = DOM.hudPaintValue.textContent || 'OBSIDIAN · GLOSS';
+      modalForm.classList.remove('hidden');
+      modalConfirm.classList.add('hidden');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => document.getElementById('input-name').focus(), 40);
+    }
+
+    function closeInspectionModal() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+    }
+
+    document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => openInspectionModal(btn.dataset.openModal));
+    });
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeInspectionModal);
+    document.getElementById('cancel-modal-btn').addEventListener('click', closeInspectionModal);
+    document.getElementById('done-modal-btn').addEventListener('click', closeInspectionModal);
+    document.getElementById('reset-modal-btn').addEventListener('click', () => {
+      modalConfirm.classList.add('hidden');
+      modalForm.classList.remove('hidden');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeInspectionModal();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeInspectionModal();
+      }
+    });
+
+    modalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(modalForm);
+      const name = formData.get('name');
+      const vehicle = formData.get('vehicle');
+      const pkg = formData.get('package');
+      const finish = formData.get('finish');
+      document.getElementById('confirmation-details').textContent =
+        `Prepared for ${name} (${vehicle}) — ${pkg} with ${finish} specification at our Los Angeles studio.`;
+      modalForm.classList.add('hidden');
+      modalConfirm.classList.remove('hidden');
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const targetId = anchor.getAttribute('href').slice(1);
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          targetEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    /**
+     * =========================================================================
+     * REAL-TIME 3D STUDIO ENGINE
+     * =========================================================================
+     */
+    const stageContainer = document.getElementById('webgl-stage');
+    const fallbackBanner = document.getElementById('webgl-fallback');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let renderer, scene, camera, carRoot, contactShadow, dustPoints;
+    let wrapTapSweep = 1.0;
+    let isTapTransitioning = false;
+
+    const sharedPaintUniforms = {
+      uColorA: { value: new THREE.Color(0x09090b) },
+      uColorB: { value: new THREE.Color(0x09090b) },
+      uRoughA: { value: 0.08 },
+      uRoughB: { value: 0.08 },
+      uMetalA: { value: 0.35 },
+      uMetalB: { value: 0.35 },
+      uClearA: { value: 1.0 },
+      uClearB: { value: 1.0 },
+      uWipePos: { value: -3.5 },
+      uWipeDir: { value: 1.0 },
+      uCarYaw: { value: 0.0 },
+      uBeamColor: { value: new THREE.Color(0xffdfa8) },
+      uBeamIntensity: { value: 0.0 },
+      uSwirlStrength: { value: 0.0 }
+    };
+
+    function triggerWrapWipeAnimation() {
+      if (prefersReducedMotion.matches) {
+        wrapTapSweep = 1.0;
+        isTapTransitioning = false;
+        return;
+      }
+      wrapTapSweep = 0.0;
+      isTapTransitioning = true;
+    }
+
+    function createHexStudioEnvMap(rendererInstance) {
+      const pmremGenerator = new THREE.PMREMGenerator(rendererInstance);
+      pmremGenerator.compileEquirectangularShader();
+
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x141418);
+
+      const domeGeo = new THREE.SphereGeometry(40, 32, 24);
+      const domeMat = new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        uniforms: {
+          topColor: { value: new THREE.Color(0x24242b) },
+          horizonColor: { value: new THREE.Color(0x3a3a44) },
+          bottomColor: { value: new THREE.Color(0x101014) }
+        },
+        vertexShader: `
+          varying vec3 vWorldPos;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldPos = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 topColor;
+          uniform vec3 horizonColor;
+          uniform vec3 bottomColor;
+          varying vec3 vWorldPos;
+          void main() {
+            float h = normalize(vWorldPos).y;
+            vec3 col = mix(horizonColor, topColor, smoothstep(0.0, 0.55, max(h, 0.0)));
+            col = mix(col, bottomColor, smoothstep(0.0, 0.25, max(-h, 0.0)));
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      });
+      envScene.add(new THREE.Mesh(domeGeo, domeMat));
+
+      const overheadSoftbox = new THREE.Mesh(
+        new THREE.PlaneGeometry(22, 28),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(1.45, 1.45, 1.52), side: THREE.DoubleSide })
+      );
+      overheadSoftbox.position.set(0, 13.5, 0);
+      overheadSoftbox.rotation.x = Math.PI / 2;
+      envScene.add(overheadSoftbox);
+
+      const ledMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(5.5, 5.4, 5.2) });
+      const softStripMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.8, 2.8, 3.0) });
+
+      function addHexagonRing(cx, cz, cy, radius, thickness) {
+        for (let i = 0; i < 6; i++) {
+          const a1 = (i / 6) * Math.PI * 2;
+          const a2 = ((i + 1) / 6) * Math.PI * 2;
+          const x1 = cx + Math.cos(a1) * radius;
+          const z1 = cz + Math.sin(a1) * radius;
+          const x2 = cx + Math.cos(a2) * radius;
+          const z2 = cz + Math.sin(a2) * radius;
+
+          const dx = x2 - x1;
+          const dz = z2 - z1;
+          const len = Math.hypot(dx, dz);
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(len, 0.08, thickness), ledMat);
+          bar.position.set((x1 + x2) * 0.5, cy, (z1 + z2) * 0.5);
+          bar.rotation.y = -Math.atan2(dz, dx);
+          envScene.add(bar);
+        }
+      }
+
+      const hexOffsets = [
+        [0, 0],
+        [4.9, 0], [-4.9, 0],
+        [2.45, 4.25], [-2.45, 4.25],
+        [2.45, -4.25], [-2.45, -4.25]
+      ];
+      hexOffsets.forEach(([ox, oz]) => addHexagonRing(ox, oz, 10.5, 3.1, 0.15));
+
+      const sideBankGeo = new THREE.PlaneGeometry(26, 2.2);
+      const leftBank = new THREE.Mesh(sideBankGeo, softStripMat);
+      leftBank.position.set(-14, 2.6, 0);
+      leftBank.rotation.y = Math.PI / 2;
+      envScene.add(leftBank);
+
+      const rightBank = new THREE.Mesh(sideBankGeo, softStripMat);
+      rightBank.position.set(14, 2.6, 0);
+      rightBank.rotation.y = -Math.PI / 2;
+      envScene.add(rightBank);
+
+      const frontBank = new THREE.Mesh(new THREE.PlaneGeometry(20, 2.2), softStripMat);
+      frontBank.position.set(0, 2.6, 15);
+      frontBank.rotation.y = Math.PI;
+      envScene.add(frontBank);
+
+      const renderTarget = pmremGenerator.fromScene(envScene, 0.015);
+      pmremGenerator.dispose();
+      return renderTarget.texture;
+    }
+
+    function applyWipeShaderToMaterial(material) {
+      material.onBeforeCompile = (shader) => {
+        shader.uniforms.uColorA = sharedPaintUniforms.uColorA;
+        shader.uniforms.uColorB = sharedPaintUniforms.uColorB;
+        shader.uniforms.uRoughA = sharedPaintUniforms.uRoughA;
+        shader.uniforms.uRoughB = sharedPaintUniforms.uRoughB;
+        shader.uniforms.uMetalA = sharedPaintUniforms.uMetalA;
+        shader.uniforms.uMetalB = sharedPaintUniforms.uMetalB;
+        shader.uniforms.uClearA = sharedPaintUniforms.uClearA;
+        shader.uniforms.uClearB = sharedPaintUniforms.uClearB;
+        shader.uniforms.uWipePos = sharedPaintUniforms.uWipePos;
+        shader.uniforms.uWipeDir = sharedPaintUniforms.uWipeDir;
+        shader.uniforms.uCarYaw = sharedPaintUniforms.uCarYaw;
+        shader.uniforms.uBeamColor = sharedPaintUniforms.uBeamColor;
+        shader.uniforms.uBeamIntensity = sharedPaintUniforms.uBeamIntensity;
+        shader.uniforms.uSwirlStrength = sharedPaintUniforms.uSwirlStrength;
+
+        shader.vertexShader = shader.vertexShader
+          .replace(
+            '#include <common>',
+            `#include <common>
+             varying vec3 vCarWorldPos;`
+          )
+          .replace(
+            '#include <worldpos_vertex>',
+            `#include <worldpos_vertex>
+             vCarWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;`
+          );
+
+        shader.fragmentShader = shader.fragmentShader
+          .replace(
+            '#include <common>',
+            `#include <common>
+             varying vec3 vCarWorldPos;
+             uniform vec3 uColorA;
+             uniform vec3 uColorB;
+             uniform float uRoughA;
+             uniform float uRoughB;
+             uniform float uMetalA;
+             uniform float uMetalB;
+             uniform float uClearA;
+             uniform float uClearB;
+             uniform float uWipePos;
+             uniform float uWipeDir;
+             uniform float uCarYaw;
+             uniform vec3 uBeamColor;
+             uniform float uBeamIntensity;
+             uniform float uSwirlStrength;
+
+             float getCarAlignedZ(vec3 wp) {
+               float c = cos(-uCarYaw);
+               float s = sin(-uCarYaw);
+               return wp.x * s + wp.z * c;
+             }
+
+             float hash21(vec2 p) {
+               p = fract(p * vec2(123.34, 456.21));
+               p += dot(p, p + 45.32);
+               return fract(p.x * p.y);
+             }
+            `
+          )
+          .replace(
+            '#include <color_fragment>',
+            `#include <color_fragment>
+             float localZ = getCarAlignedZ(vCarWorldPos);
+             float coordZ = localZ * uWipeDir;
+             float thresholdZ = uWipePos * uWipeDir;
+             float stateFactor = smoothstep(thresholdZ - 0.14, thresholdZ + 0.14, coordZ);
+             diffuseColor.rgb = mix(uColorA, uColorB, stateFactor);
+            `
+          )
+          .replace(
+            '#include <roughnessmap_fragment>',
+            `#include <roughnessmap_fragment>
+             float rLocalZ = getCarAlignedZ(vCarWorldPos);
+             float rCoordZ = rLocalZ * uWipeDir;
+             float rThreshZ = uWipePos * uWipeDir;
+             float rFactor = smoothstep(rThreshZ - 0.14, rThreshZ + 0.14, rCoordZ);
+             float swirlNoise = (hash21(vCarWorldPos.xz * 85.0) - 0.5) * 0.14 * uSwirlStrength * (1.0 - rFactor);
+             roughnessFactor = clamp(mix(uRoughA, uRoughB, rFactor) + swirlNoise, 0.03, 0.85);
+            `
+          )
+          .replace(
+            '#include <metalnessmap_fragment>',
+            `#include <metalnessmap_fragment>
+             float mLocalZ = getCarAlignedZ(vCarWorldPos);
+             float mCoordZ = mLocalZ * uWipeDir;
+             float mThreshZ = uWipePos * uWipeDir;
+             float mFactor = smoothstep(mThreshZ - 0.14, mThreshZ + 0.14, mCoordZ);
+             metalnessFactor = clamp(mix(uMetalA, uMetalB, mFactor), 0.0, 1.0);
+            `
+          )
+          .replace(
+            '#include <clearcoat_roughness_fragment>',
+            `#include <clearcoat_roughness_fragment>
+             float cLocalZ = getCarAlignedZ(vCarWorldPos);
+             float cCoordZ = cLocalZ * uWipeDir;
+             float cThreshZ = uWipePos * uWipeDir;
+             float cFactor = smoothstep(cThreshZ - 0.14, cThreshZ + 0.14, cCoordZ);
+             clearcoat = mix(uClearA, uClearB, cFactor);
+             clearcoatRoughness = clamp(mix(uRoughA * 0.65, uRoughB * 0.45, cFactor), 0.02, 0.7);
+            `
+          )
+          .replace(
+            '#include <dithering_fragment>',
+            `
+             float bLocalZ = getCarAlignedZ(vCarWorldPos);
+             float distToBeam = abs(bLocalZ - uWipePos);
+             float beamGlow = exp(-pow(distToBeam * 7.5, 2.0)) * uBeamIntensity;
+             gl_FragColor.rgb += uBeamColor * beamGlow;
+             #include <dithering_fragment>
+            `
+          );
+      };
+      material.customProgramCacheKey = () => 'lustre-paint-wipe-v3';
+    }
+
+    function buildProceduralConvertibleFallback(paintMaterial) {
+      const group = new THREE.Group();
+      const carbonMat = new THREE.MeshStandardMaterial({ color: 0x121215, roughness: 0.42, metalness: 0.3 });
+      const glassMat = new THREE.MeshStandardMaterial({ color: 0x0b0c0e, roughness: 0.08, metalness: 0.7, transparent: true, opacity: 0.75 });
+      const rimMat = new THREE.MeshStandardMaterial({ color: 0x141418, roughness: 0.25, metalness: 0.85 });
+      const tireMat = new THREE.MeshStandardMaterial({ color: 0x161618, roughness: 0.78, metalness: 0.05 });
+
+      const lowerBodyGeo = new THREE.BoxGeometry(1.94, 0.46, 4.46);
+      const pos = lowerBodyGeo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        if (z > 1.2 && y > 0) pos.setY(i, y - (z - 1.2) * 0.16);
+        if (z > 1.5) pos.setX(i, x * (1 - (z - 1.5) * 0.14));
+        if (z < -1.6) pos.setX(i, x * (1 - (-1.6 - z) * 0.08));
+      }
+      lowerBodyGeo.computeVertexNormals();
+      const lowerBody = new THREE.Mesh(lowerBodyGeo, paintMaterial);
+      lowerBody.position.set(0, 0.52, 0);
+      group.add(lowerBody);
+
+      const fenderGeo = new THREE.CylinderGeometry(0.46, 0.48, 1.98, 24);
+      fenderGeo.rotateZ(Math.PI / 2);
+      const frontFender = new THREE.Mesh(fenderGeo, paintMaterial);
+      frontFender.scale.set(1, 0.62, 1.35);
+      frontFender.position.set(0, 0.56, 1.38);
+      group.add(frontFender);
+
+      const rearFender = new THREE.Mesh(fenderGeo, paintMaterial);
+      rearFender.scale.set(1.03, 0.72, 1.45);
+      rearFender.position.set(0, 0.62, -1.36);
+      group.add(rearFender);
+
+      const cockpit = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.34, 1.45), carbonMat);
+      cockpit.position.set(0, 0.72, -0.05);
+      group.add(cockpit);
+
+      const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.46, 0.04), glassMat);
+      windshield.position.set(0, 0.94, 0.66);
+      windshield.rotation.x = -0.96;
+      group.add(windshield);
+
+      [[-0.86, 0.36, 1.38], [0.86, 0.36, 1.38], [-0.89, 0.38, -1.36], [0.89, 0.38, -1.36]].forEach(([wx, wy, wz]) => {
+        const wheelGroup = new THREE.Group();
+        const tire = new THREE.Mesh(new THREE.CylinderGeometry(wy, wy, 0.28, 24), tireMat);
+        tire.rotation.z = Math.PI / 2;
+        wheelGroup.add(tire);
+        const rim = new THREE.Mesh(new THREE.CylinderGeometry(wy * 0.72, wy * 0.72, 0.29, 16), rimMat);
+        rim.rotation.z = Math.PI / 2;
+        wheelGroup.add(rim);
+        wheelGroup.position.set(wx, wy, wz);
+        group.add(wheelGroup);
+      });
+
+      return group;
+    }
+
+    function initStudio3D() {
+      try {
+        renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          powerPreference: 'high-performance',
+          alpha: false
+        });
+      } catch (err) {
+        fallbackBanner.classList.remove('hidden');
+        return;
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.25;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      stageContainer.appendChild(renderer.domElement);
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0b0b0c);
+      scene.fog = new THREE.FogExp2(0x0b0b0c, 0.032);
+
+      camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+
+      const studioEnv = createHexStudioEnvMap(renderer);
+      scene.environment = studioEnv;
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+
+      const keyLight = new THREE.DirectionalLight(0xfff8ee, 2.4);
+      keyLight.position.set(4.5, 8.5, 5.5);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xdce6f7, 1.6);
+      rimLight.position.set(-6.0, 5.0, -6.5);
+      scene.add(rimLight);
+
+      const frontFillLight = new THREE.DirectionalLight(0xffffff, 1.1);
+      frontFillLight.position.set(0, 3.0, 8.0);
+      scene.add(frontFillLight);
+
+      const floorMat = new THREE.MeshStandardMaterial({
+        color: 0x0d0d10,
+        roughness: 0.24,
+        metalness: 0.45,
+        envMapIntensity: 0.85
+      });
+      const studioFloor = new THREE.Mesh(new THREE.CircleGeometry(24, 48), floorMat);
+      studioFloor.rotation.x = -Math.PI / 2;
+      studioFloor.position.y = -0.001;
+      scene.add(studioFloor);
+
+      const shadowCanvas = document.createElement('canvas');
+      shadowCanvas.width = 128;
+      shadowCanvas.height = 128;
+      const sCtx = shadowCanvas.getContext('2d');
+      const sGrad = sCtx.createRadialGradient(64, 64, 10, 64, 64, 62);
+      sGrad.addColorStop(0, 'rgba(0,0,0,0.95)');
+      sGrad.addColorStop(0.55, 'rgba(0,0,0,0.6)');
+      sGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      sCtx.fillStyle = sGrad;
+      sCtx.fillRect(0, 0, 128, 128);
+
+      const shadowTex = new THREE.CanvasTexture(shadowCanvas);
+      contactShadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.1, 5.6),
+        new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
+      );
+      contactShadow.rotation.x = -Math.PI / 2;
+      contactShadow.position.y = 0.002;
+      scene.add(contactShadow);
+
+      const dustCount = 160;
+      const dustPos = new Float32Array(dustCount * 3);
+      for (let i = 0; i < dustCount; i++) {
+        dustPos[i * 3] = (Math.random() - 0.5) * 16;
+        dustPos[i * 3 + 1] = Math.random() * 5.2 + 0.15;
+        dustPos[i * 3 + 2] = (Math.random() - 0.5) * 16;
+      }
+      const dustGeo = new THREE.BufferGeometry();
+      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+      const dustMat = new THREE.PointsMaterial({
+        color: 0xf3efe6,
+        size: 0.024,
+        transparent: true,
+        opacity: 0.3,
+        depthWrite: false
+      });
+      dustPoints = new THREE.Points(dustGeo, dustMat);
+      scene.add(dustPoints);
+
+      const primaryPaintMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        metalness: 0.35,
+        roughness: 0.08,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.04,
+        envMapIntensity: 1.75
+      });
+      applyWipeShaderToMaterial(primaryPaintMat);
+
+      carRoot = new THREE.Group();
+      scene.add(carRoot);
+
+      const fallbackCar = buildProceduralConvertibleFallback(primaryPaintMat);
+      carRoot.add(fallbackCar);
+
+      const dracoLoader = new DRACOLoader();
+      dracoLoader.setDecoderPath(SITE_CONFIG.assets.dracoDecoderPath);
+
+      const gltfLoader = new GLTFLoader();
+      gltfLoader.setDRACOLoader(dracoLoader);
+
+      gltfLoader.load(
+        SITE_CONFIG.assets.primaryGlbUrl,
+        (gltf) => {
+          const loadedModel = gltf.scene;
+
+          const box = new THREE.Box3().setFromObject(loadedModel);
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z);
+          const scaleFactor = 4.55 / maxDim;
+          loadedModel.scale.setScalar(scaleFactor);
+
+          const scaledBox = new THREE.Box3().setFromObject(loadedModel);
+          const center = scaledBox.getCenter(new THREE.Vector3());
+          loadedModel.position.set(-center.x, -scaledBox.min.y, -center.z);
+
+          const nodesToRemove = [];
+          loadedModel.traverse((child) => {
+            if (!child.isMesh) return;
+            const nameLower = (child.name || '').toLowerCase();
+            const matNameLower = (child.material && child.material.name ? child.material.name : '').toLowerCase();
+
+            if (
+              nameLower.includes('badge') ||
+              nameLower.includes('logo') ||
+              nameLower.includes('emblem') ||
+              matNameLower.includes('badge') ||
+              matNameLower.includes('logo')
+            ) {
+              nodesToRemove.push(child);
+              return;
+            }
+
+            if (
+              matNameLower.includes('body') ||
+              nameLower.includes('body') ||
+              matNameLower.includes('paint')
+            ) {
+              child.material = primaryPaintMat;
+            } else if (matNameLower.includes('glass') || nameLower.includes('glass')) {
+              child.material = new THREE.MeshStandardMaterial({
+                color: 0x0d0e11,
+                roughness: 0.08,
+                metalness: 0.85,
+                transparent: true,
+                opacity: 0.72
+              });
+            } else if (
+              matNameLower.includes('wheel') ||
+              matNameLower.includes('rim') ||
+              nameLower.includes('rim')
+            ) {
+              child.material = new THREE.MeshStandardMaterial({
+                color: 0x16161a,
+                roughness: 0.24,
+                metalness: 0.88,
+                envMapIntensity: 1.3
+              });
+            } else if (matNameLower.includes('tire') || nameLower.includes('tire')) {
+              child.material = new THREE.MeshStandardMaterial({
+                color: 0x161618,
+                roughness: 0.8,
+                metalness: 0.05
+              });
+            } else if (matNameLower.includes('leather') || matNameLower.includes('interior')) {
+              child.material = new THREE.MeshStandardMaterial({
+                color: 0x181717,
+                roughness: 0.65,
+                metalness: 0.05
+              });
+            }
+          });
+
+          nodesToRemove.forEach((n) => n.parent && n.parent.remove(n));
+
+          carRoot.remove(fallbackCar);
+          carRoot.add(loadedModel);
+          updateScrollScene(true);
+        },
+        undefined,
+        () => {}
+      );
+
+      window.addEventListener('resize', onWindowResize, { passive: true });
+    }
+
+    function onWindowResize() {
+      if (!renderer || !camera) return;
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      updateScrollScene(true);
+    }
+
+    const KEYFRAMES = [
+      { t: 0.00, az: 318, el: 11, dist: 6.1,  offsetX: 0.0,   offsetY: 0.56 },
+      { t: 0.13, az: 312, el: 11, dist: 6.0,  offsetX: 0.05,  offsetY: 0.56 },
+      { t: 0.18, az: 270, el: 9,  dist: 6.45, offsetX: -0.78, offsetY: 0.54 },
+      { t: 0.33, az: 268, el: 9,  dist: 6.4,  offsetX: -0.78, offsetY: 0.54 },
+      { t: 0.38, az: 238, el: 24, dist: 6.15, offsetX: 0.78,  offsetY: 0.52 },
+      { t: 0.51, az: 234, el: 23, dist: 6.1,  offsetX: 0.78,  offsetY: 0.52 },
+      { t: 0.56, az: 136, el: 15, dist: 6.05, offsetX: -0.78, offsetY: 0.56 },
+      { t: 0.69, az: 132, el: 14, dist: 6.0,  offsetX: -0.78, offsetY: 0.56 },
+      { t: 0.74, az: 325, el: 14, dist: 6.1,  offsetX: 0.78,  offsetY: 0.54 },
+      { t: 0.85, az: 322, el: 14, dist: 6.05, offsetX: 0.78,  offsetY: 0.54 },
+      { t: 0.91, az: 334, el: 14, dist: 6.45, offsetX: -0.72, offsetY: 0.34 },
+      { t: 1.00, az: 336, el: 14, dist: 6.5,  offsetX: -0.72, offsetY: 0.32 }
+    ];
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function smoothstep(edge0, edge1, x) {
+      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function lerpAngleDeg(a, b, t) {
+      const diff = ((b - a + 540) % 360) - 180;
+      return (a + diff * t + 360) % 360;
+    }
+
+    let targetScrollProgress = 0;
+    let currentScrollProgress = 0;
+    let lastStage = -1;
+    let lastCamText = '';
+    let lastPaintText = '';
+    let lastCtaText = '';
+
+    function getNormalizedScroll() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      return Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    }
+
+    function updateDOMOverlays(p) {
+      const heroFade = 1 - smoothstep(0.02, 0.14, p);
+      if (DOM.heroWordmark) {
+        DOM.heroWordmark.style.opacity = (heroFade * 0.94).toFixed(3);
+        const yShift = -13 - p * 110;
+        const scale = 1 + p * 0.25;
+        DOM.heroWordmark.style.transform = `translate3d(0, ${yShift.toFixed(2)}vh, 0) scale(${scale.toFixed(3)})`;
+      }
+
+      const marqueeIn = smoothstep(0.82, 0.91, p);
+      if (DOM.marqueeWordmark) {
+        DOM.marqueeWordmark.style.opacity = marqueeIn.toFixed(3);
+        const slideX = -50 + (1 - marqueeIn) * 8;
+        DOM.marqueeWordmark.style.transform = `translate3d(${slideX.toFixed(2)}%, -50%, 0)`;
+      }
+
+      if (DOM.hudBottomLeft) {
+        DOM.hudBottomLeft.style.opacity = p > 0.08 ? '1' : '0';
+      }
+      if (DOM.hudTopLeft && DOM.hudTopRight) {
+        const topOp = p > 0.14 ? '0.45' : '1';
+        DOM.hudTopLeft.style.opacity = topOp;
+        DOM.hudTopRight.style.opacity = topOp;
+      }
+
+      const nextCta = p > 0.85 ? 'Request a visit' : 'Book an Inspection';
+      if (DOM.floatingCtaLabel && nextCta !== lastCtaText) {
+        DOM.floatingCtaLabel.textContent = nextCta;
+        lastCtaText = nextCta;
+      }
+
+      let activeStage = 0;
+      if (p >= 0.86) activeStage = 5;
+      else if (p >= 0.70) activeStage = 4;
+      else if (p >= 0.52) activeStage = 3;
+      else if (p >= 0.34) activeStage = 2;
+      else if (p >= 0.14) activeStage = 1;
+
+      if (activeStage !== lastStage) {
+        lastStage = activeStage;
+        DOM.reveals.forEach(({ el, stage }) => {
+          if (stage === activeStage) {
+            el.classList.add('is-active');
+          } else if (!prefersReducedMotion.matches) {
+            el.classList.remove('is-active');
+          }
+        });
+      }
+    }
+
+    const _targetVec = new THREE.Vector3();
+    const _rightVec = new THREE.Vector3();
+
+    function updatePaintAndCamera(p) {
+      if (!camera) return;
+
+      let k0 = KEYFRAMES[0];
+      let k1 = KEYFRAMES[KEYFRAMES.length - 1];
+      for (let i = 0; i < KEYFRAMES.length - 1; i++) {
+        if (p >= KEYFRAMES[i].t && p <= KEYFRAMES[i + 1].t) {
+          k0 = KEYFRAMES[i];
+          k1 = KEYFRAMES[i + 1];
+          break;
+        }
+      }
+
+      const span = Math.max(0.0001, k1.t - k0.t);
+      const localT = smoothstep(0, 1, (p - k0.t) / span);
+
+      const az = lerpAngleDeg(k0.az, k1.az, localT);
+      const el = lerp(k0.el, k1.el, localT);
+      let dist = lerp(k0.dist, k1.dist, localT);
+      let offsetX = lerp(k0.offsetX, k1.offsetX, localT);
+      let offsetY = lerp(k0.offsetY, k1.offsetY, localT);
+
+      if (window.innerWidth < 1024) {
+        dist *= window.innerWidth < 640 ? 1.38 : 1.18;
+        offsetX = 0;
+        offsetY = p < 0.14 ? 0.52 : 0.76;
+      }
+
+      const azRad = THREE.MathUtils.degToRad(az);
+      const elRad = THREE.MathUtils.degToRad(el);
+
+      _targetVec.set(0, offsetY, 0);
+      camera.position.set(
+        dist * Math.cos(elRad) * Math.sin(azRad),
+        offsetY + dist * Math.sin(elRad),
+        dist * Math.cos(elRad) * Math.cos(azRad)
+      );
+      camera.lookAt(_targetVec);
+
+      if (Math.abs(offsetX) > 0.001) {
+        camera.getWorldDirection(_rightVec);
+        _rightVec.cross(camera.up).normalize();
+        _targetVec.addScaledVector(_rightVec, offsetX);
+        camera.lookAt(_targetVec);
+      }
+
+      const camText = `${Math.round(az)}° / ${Math.round(el)}°`;
+      if (DOM.hudCameraValue && camText !== lastCamText) {
+        DOM.hudCameraValue.textContent = camText;
+        lastCamText = camText;
+      }
+
+      const u = sharedPaintUniforms;
+      u.uCarYaw.value = carRoot ? carRoot.rotation.y : 0;
+
+      let paintHudText = 'OBSIDIAN · GLOSS';
+
+      if (p < 0.14) {
+        u.uColorA.value.setHex(0x09090b);
+        u.uColorB.value.setHex(0x09090b);
+        u.uRoughA.value = 0.07;
+        u.uRoughB.value = 0.07;
+        u.uMetalA.value = 0.35;
+        u.uMetalB.value = 0.35;
+        u.uClearA.value = 1.0;
+        u.uClearB.value = 1.0;
+        u.uWipePos.value = -3.5;
+        u.uBeamIntensity.value = 0.0;
+        u.uSwirlStrength.value = 0.0;
+        paintHudText = 'OBSIDIAN · GLOSS';
+      } else if (p < 0.34) {
+        const stageP = smoothstep(0.16, 0.31, p);
+        u.uColorA.value.setHex(0x1e1e22);
+        u.uColorB.value.setHex(0x08080a);
+        u.uRoughA.value = 0.48;
+        u.uRoughB.value = 0.055;
+        u.uMetalA.value = 0.12;
+        u.uMetalB.value = 0.42;
+        u.uClearA.value = 0.25;
+        u.uClearB.value = 1.0;
+        u.uWipeDir.value = 1.0;
+        u.uWipePos.value = lerp(2.55, -2.55, stageP);
+        u.uBeamColor.value.setHex(0xffdfa6);
+        u.uBeamIntensity.value = Math.sin(stageP * Math.PI) * 1.15;
+        u.uSwirlStrength.value = 1.0;
+        paintHudText = stageP < 0.55 ? 'AS IT ARRIVED · HAZED' : 'OBSIDIAN · GLOSS';
+      } else if (p < 0.52) {
+        const stageP = smoothstep(0.37, 0.50, p);
+        u.uColorA.value.setHex(0x08080a);
+        u.uColorB.value.setHex(0x050507);
+        u.uRoughA.value = 0.06;
+        u.uRoughB.value = 0.032;
+        u.uMetalA.value = 0.42;
+        u.uMetalB.value = 0.55;
+        u.uClearA.value = 1.0;
+        u.uClearB.value = 1.0;
+        u.uWipeDir.value = 1.0;
+        u.uWipePos.value = lerp(2.55, -2.55, stageP);
+        u.uBeamColor.value.setHex(0xbbe7ff);
+        u.uBeamIntensity.value = Math.sin(stageP * Math.PI) * 1.1;
+        u.uSwirlStrength.value = 0.0;
+        paintHudText = stageP < 0.55 ? 'OBSIDIAN · GLOSS' : 'OBSIDIAN · CERAMIC 9H';
+      } else if (p < 0.70) {
+        const stageP = smoothstep(0.55, 0.68, p);
+        u.uColorA.value.setHex(0x050507);
+        u.uColorB.value.setHex(0x131316);
+        u.uRoughA.value = 0.035;
+        u.uRoughB.value = 0.34;
+        u.uMetalA.value = 0.55;
+        u.uMetalB.value = 0.48;
+        u.uClearA.value = 1.0;
+        u.uClearB.value = 0.35;
+        u.uWipeDir.value = 1.0;
+        u.uWipePos.value = lerp(2.55, -2.55, stageP);
+        u.uBeamColor.value.setHex(0xf3efe6);
+        u.uBeamIntensity.value = Math.sin(stageP * Math.PI) * 0.95;
+        u.uSwirlStrength.value = 0.0;
+        paintHudText = stageP < 0.55 ? 'OBSIDIAN · CERAMIC 9H' : 'OBSIDIAN · STEALTH FILM';
+      } else {
+        const scrollStageP = smoothstep(0.72, 0.83, p);
+
+        if (isTapTransitioning) {
+          u.uColorA.value.setHex(previousWrap.colorHex);
+          u.uRoughA.value = previousWrap.roughness;
+          u.uMetalA.value = previousWrap.metalness;
+          u.uClearA.value = previousWrap.clearcoat;
+
+          u.uColorB.value.setHex(activeWrap.colorHex);
+          u.uRoughB.value = activeWrap.roughness;
+          u.uMetalB.value = activeWrap.metalness;
+          u.uClearB.value = activeWrap.clearcoat;
+
+          u.uWipeDir.value = 1.0;
+          u.uWipePos.value = lerp(2.55, -2.55, wrapTapSweep);
+          u.uBeamColor.value.setHex(0xffffff);
+          u.uBeamIntensity.value = Math.sin(wrapTapSweep * Math.PI) * 1.15;
+          u.uSwirlStrength.value = 0.0;
+          paintHudText = activeWrap.hudLabel;
+        } else {
+          u.uColorA.value.setHex(0x131316);
+          u.uRoughA.value = 0.34;
+          u.uMetalA.value = 0.48;
+          u.uClearA.value = 0.35;
+
+          u.uColorB.value.setHex(activeWrap.colorHex);
+          u.uRoughB.value = activeWrap.roughness;
+          u.uMetalB.value = activeWrap.metalness;
+          u.uClearB.value = activeWrap.clearcoat;
+
+          u.uWipeDir.value = 1.0;
+          u.uWipePos.value = lerp(2.55, -2.55, scrollStageP);
+          u.uBeamColor.value.setHex(0xffffff);
+          u.uBeamIntensity.value = Math.sin(scrollStageP * Math.PI) * 1.15;
+          u.uSwirlStrength.value = 0.0;
+          paintHudText = scrollStageP < 0.45 ? 'OBSIDIAN · STEALTH FILM' : activeWrap.hudLabel;
+        }
+      }
+
+      if (DOM.hudPaintValue && paintHudText !== lastPaintText) {
+        DOM.hudPaintValue.textContent = paintHudText;
+        lastPaintText = paintHudText;
+      }
+    }
+
+    function updateScrollScene(immediate = false) {
+      targetScrollProgress = getNormalizedScroll();
+      if (immediate || prefersReducedMotion.matches) {
+        currentScrollProgress = targetScrollProgress;
+      }
+      updateDOMOverlays(currentScrollProgress);
+      updatePaintAndCamera(currentScrollProgress);
+    }
+
+    window.addEventListener('scroll', () => {
+      targetScrollProgress = getNormalizedScroll();
+    }, { passive: true });
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      if (prefersReducedMotion.matches) {
+        currentScrollProgress = targetScrollProgress;
+      } else {
+        currentScrollProgress += (targetScrollProgress - currentScrollProgress) * Math.min(1, dt * 12);
+      }
+
+      if (carRoot && autoRotateCar && !prefersReducedMotion.matches) {
+        carRoot.rotation.y += dt * baseSpinSpeed * speedMultiplier;
+        if (contactShadow) {
+          contactShadow.rotation.z = -carRoot.rotation.y;
+        }
+      }
+
+      if (isTapTransitioning) {
+        wrapTapSweep = Math.min(1.0, wrapTapSweep + dt * 1.6);
+        if (wrapTapSweep >= 1.0) {
+          isTapTransitioning = false;
+        }
+      }
+
+      if (dustPoints && !prefersReducedMotion.matches) {
+        dustPoints.rotation.y += dt * 0.015;
+      }
+
+      updateDOMOverlays(currentScrollProgress);
+      updatePaintAndCamera(currentScrollProgress);
+
+      if (renderer && scene && camera) {
+        renderer.render(scene, camera);
+      }
+    }
+
+    window.addEventListener('load', () => {
+      cacheDOMReferences();
+      hydrateInteractiveUI();
+      initStudio3D();
+      updateScrollScene(true);
+      animate();
+    });
+  </script>
+</body>
+</html>
